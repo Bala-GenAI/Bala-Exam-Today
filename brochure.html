@@ -890,6 +890,18 @@
             text-decoration: underline;
         }
 
+        .material-content {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .material-content pre {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+
         .edit-materials-btn {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
@@ -3225,67 +3237,544 @@ Submitted on: ${new Date().toLocaleString()}
             'programming-datascience': {
                 title: 'Programming & Data Science Materials',
                 materials: [
-                    { type: '📄 Study Notes', title: 'Python Fundamentals', description: 'Complete Python programming guide from basics to advanced', link: 'https://examtoday.com/python-notes' },
-                    { type: '💻 Code Examples', title: 'Python Code Repository', description: '100+ Python code examples with explanations', link: 'https://examtoday.com/python-examples' },
-                    { type: '📹 Video Lectures', title: 'Data Science Video Series', description: '20+ hours of video tutorials on data science', link: 'https://examtoday.com/datascience-videos' },
-                    { type: '📝 Practice Problems', title: 'ML Practice Problems', description: 'Machine learning problems with solutions', link: 'https://examtoday.com/ml-problems' },
-                    { type: '📚 Reference Books', title: 'Data Science E-books', description: 'Downloadable e-books and reference materials', link: 'https://examtoday.com/datascience-books' }
+                    { 
+                        type: '📄 Study Notes', 
+                        title: 'Python Fundamentals', 
+                        description: 'Complete Python programming guide from basics to advanced',
+                        content: `# Python Fundamentals
+
+## Introduction to Python
+Python is a high-level, interpreted programming language known for its simplicity and readability.
+
+## Key Topics Covered:
+1. **Variables and Data Types**
+   - Numbers (int, float, complex)
+   - Strings and string operations
+   - Lists, tuples, dictionaries
+   - Boolean and None types
+
+2. **Control Flow**
+   - If/else statements
+   - Loops (for, while)
+   - Break and continue statements
+
+3. **Functions**
+   - Function definition and calling
+   - Parameters and arguments
+   - Return values
+   - Lambda functions
+
+4. **Object-Oriented Programming**
+   - Classes and objects
+   - Inheritance
+   - Polymorphism
+   - Encapsulation
+
+5. **File Handling**
+   - Reading and writing files
+   - File modes
+   - Exception handling
+
+## Example Code:
+\`\`\`python
+# Hello World
+print("Hello, World!")
+
+# Variables
+name = "Python"
+version = 3.11
+
+# Function
+def greet(name):
+    return f"Hello, {name}!"
+
+print(greet("Student"))
+\`\`\`
+
+## Best Practices:
+- Use meaningful variable names
+- Follow PEP 8 style guide
+- Write docstrings for functions
+- Handle exceptions properly`,
+                        link: ''
+                    },
+                    { 
+                        type: '💻 Code Examples', 
+                        title: 'Python Code Repository', 
+                        description: '100+ Python code examples with explanations',
+                        content: `# Python Code Examples
+
+## Example 1: List Operations
+\`\`\`python
+# Create a list
+numbers = [1, 2, 3, 4, 5]
+
+# List comprehension
+squares = [x**2 for x in numbers]
+print(squares)  # [1, 4, 9, 16, 25]
+
+# Filter even numbers
+evens = [x for x in numbers if x % 2 == 0]
+print(evens)  # [2, 4]
+\`\`\`
+
+## Example 2: Dictionary Operations
+\`\`\`python
+# Create dictionary
+student = {
+    "name": "John",
+    "age": 20,
+    "courses": ["Math", "Science"]
+}
+
+# Access values
+print(student["name"])  # John
+print(student.get("age"))  # 20
+
+# Add new key
+student["grade"] = "A"
+\`\`\`
+
+## Example 3: File Operations
+\`\`\`python
+# Write to file
+with open("data.txt", "w") as f:
+    f.write("Hello, World!")
+
+# Read from file
+with open("data.txt", "r") as f:
+    content = f.read()
+    print(content)
+\`\`\``,
+                        link: ''
+                    },
+                    { 
+                        type: '📝 Practice Problems', 
+                        title: 'ML Practice Problems', 
+                        description: 'Machine learning problems with solutions',
+                        content: `# Machine Learning Practice Problems
+
+## Problem 1: Linear Regression
+**Task:** Implement a simple linear regression model to predict house prices.
+
+**Solution:**
+\`\`\`python
+from sklearn.linear_model import LinearRegression
+import numpy as np
+
+# Sample data
+X = np.array([[1], [2], [3], [4], [5]])
+y = np.array([2, 4, 6, 8, 10])
+
+# Create and train model
+model = LinearRegression()
+model.fit(X, y)
+
+# Predict
+prediction = model.predict([[6]])
+print(f"Prediction: {prediction[0]}")
+\`\`\`
+
+## Problem 2: Data Preprocessing
+**Task:** Normalize a dataset using StandardScaler.
+
+**Solution:**
+\`\`\`python
+from sklearn.preprocessing import StandardScaler
+import pandas as pd
+
+# Sample data
+data = pd.DataFrame({
+    'feature1': [100, 200, 300],
+    'feature2': [10, 20, 30]
+})
+
+# Normalize
+scaler = StandardScaler()
+normalized = scaler.fit_transform(data)
+print(normalized)
+\`\`\``,
+                        link: ''
+                    }
                 ]
             },
             'ai-advanced': {
                 title: 'AI & Advanced Technologies Materials',
                 materials: [
-                    { type: '📄 Study Notes', title: 'AI Fundamentals Guide', description: 'Complete guide to artificial intelligence concepts', link: 'https://examtoday.com/ai-guide' },
-                    { type: '📄 Study Notes', title: 'Quantum Computing Basics', description: 'Introduction to quantum computing and algorithms', link: 'https://examtoday.com/quantum-basics' },
-                    { type: '💻 Code Examples', title: 'RAG Implementation', description: 'Complete RAG system implementation with code', link: 'https://examtoday.com/rag-code' },
-                    { type: '📹 Video Lectures', title: 'GenAI Video Tutorials', description: 'Generative AI tutorials and use cases', link: 'https://examtoday.com/genai-videos' },
-                    { type: '📝 Practice Problems', title: 'Quantum ML Exercises', description: 'Quantum machine learning practice problems', link: 'https://examtoday.com/quantum-ml' }
+                    { 
+                        type: '📄 Study Notes', 
+                        title: 'AI Fundamentals Guide', 
+                        description: 'Complete guide to artificial intelligence concepts',
+                        content: `# AI Fundamentals Guide
+
+## What is Artificial Intelligence?
+AI is the simulation of human intelligence in machines programmed to think and learn.
+
+## Key Concepts:
+
+### 1. Machine Learning
+- Supervised Learning (Classification, Regression)
+- Unsupervised Learning (Clustering, Dimensionality Reduction)
+- Reinforcement Learning
+
+### 2. Neural Networks
+- Perceptrons
+- Multi-layer Perceptrons
+- Deep Learning
+- Convolutional Neural Networks (CNN)
+- Recurrent Neural Networks (RNN)
+
+### 3. Natural Language Processing
+- Text preprocessing
+- Tokenization
+- Word embeddings
+- Transformers
+
+### 4. Computer Vision
+- Image classification
+- Object detection
+- Image segmentation
+
+## Example: Simple Neural Network
+\`\`\`python
+import tensorflow as tf
+from tensorflow import keras
+
+# Create model
+model = keras.Sequential([
+    keras.layers.Dense(128, activation='relu'),
+    keras.layers.Dense(64, activation='relu'),
+    keras.layers.Dense(10, activation='softmax')
+])
+
+# Compile
+model.compile(optimizer='adam', 
+              loss='sparse_categorical_crossentropy',
+              metrics=['accuracy'])
+\`\`\``,
+                        link: ''
+                    },
+                    { 
+                        type: '📄 Study Notes', 
+                        title: 'Quantum Computing Basics', 
+                        description: 'Introduction to quantum computing and algorithms',
+                        content: `# Quantum Computing Basics
+
+## Introduction
+Quantum computing uses quantum mechanical phenomena like superposition and entanglement.
+
+## Key Concepts:
+
+### Qubits
+- Classical bit: 0 or 1
+- Quantum bit (qubit): Can be 0, 1, or both (superposition)
+
+### Quantum Gates
+- Pauli-X, Y, Z gates
+- Hadamard gate
+- CNOT gate
+
+### Quantum Algorithms
+- Shor's algorithm (factoring)
+- Grover's algorithm (search)
+
+## Example with Qiskit:
+\`\`\`python
+from qiskit import QuantumCircuit
+
+# Create quantum circuit
+qc = QuantumCircuit(2, 2)
+
+# Apply Hadamard gate
+qc.h(0)
+qc.cx(0, 1)  # CNOT gate
+
+# Measure
+qc.measure_all()
+\`\`\``,
+                        link: ''
+                    },
+                    { 
+                        type: '💻 Code Examples', 
+                        title: 'RAG Implementation', 
+                        description: 'Complete RAG system implementation with code',
+                        content: `# RAG (Retrieval-Augmented Generation) Implementation
+
+## What is RAG?
+RAG combines information retrieval with text generation for more accurate AI responses.
+
+## Implementation Steps:
+
+### 1. Document Processing
+\`\`\`python
+from langchain.text_splitter import RecursiveCharacterTextSplitter
+
+# Split documents
+text_splitter = RecursiveCharacterTextSplitter(
+    chunk_size=1000,
+    chunk_overlap=200
+)
+chunks = text_splitter.split_text(document)
+\`\`\`
+
+### 2. Create Embeddings
+\`\`\`python
+from langchain.embeddings import OpenAIEmbeddings
+
+embeddings = OpenAIEmbeddings()
+vector_store = FAISS.from_texts(chunks, embeddings)
+\`\`\`
+
+### 3. Retrieval and Generation
+\`\`\`python
+# Retrieve relevant chunks
+docs = vector_store.similarity_search(query)
+
+# Generate response
+from langchain.llms import OpenAI
+llm = OpenAI()
+response = llm.generate(docs + query)
+\`\`\``,
+                        link: ''
+                    }
                 ]
             },
             'cloud-devops': {
                 title: 'Cloud & DevOps Materials',
                 materials: [
-                    { type: '📄 Study Notes', title: 'AWS Complete Guide', description: 'Comprehensive AWS services and architecture guide', link: 'https://examtoday.com/aws-guide' },
-                    { type: '💻 Code Examples', title: 'Terraform Scripts', description: 'Infrastructure as code templates and scripts', link: 'https://examtoday.com/terraform' },
-                    { type: '📹 Video Lectures', title: 'DevOps Video Series', description: 'CI/CD pipelines and DevOps best practices', link: 'https://examtoday.com/devops-videos' },
-                    { type: '📝 Practice Problems', title: 'Cloud Labs', description: 'Hands-on cloud computing labs', link: 'https://examtoday.com/cloud-labs' }
+                    { 
+                        type: '📄 Study Notes', 
+                        title: 'AWS Complete Guide', 
+                        description: 'Comprehensive AWS services and architecture guide',
+                        content: `# AWS Complete Guide
+
+## Core AWS Services:
+
+### Compute Services
+- **EC2**: Virtual servers in the cloud
+- **Lambda**: Serverless compute
+- **ECS/EKS**: Container services
+
+### Storage Services
+- **S3**: Object storage
+- **EBS**: Block storage
+- **EFS**: File storage
+
+### Database Services
+- **RDS**: Relational databases
+- **DynamoDB**: NoSQL database
+- **Redshift**: Data warehouse
+
+## Example: S3 Bucket Creation
+\`\`\`python
+import boto3
+
+s3 = boto3.client('s3')
+s3.create_bucket(Bucket='my-bucket-name')
+\`\`\``,
+                        link: ''
+                    },
+                    { 
+                        type: '💻 Code Examples', 
+                        title: 'Terraform Scripts', 
+                        description: 'Infrastructure as code templates and scripts',
+                        content: `# Terraform Infrastructure as Code
+
+## Example: EC2 Instance
+\`\`\`hcl
+resource "aws_instance" "web" {
+  ami           = "ami-0c55b159cbfafe1f0"
+  instance_type = "t2.micro"
+
+  tags = {
+    Name = "WebServer"
+  }
+}
+\`\`\`
+
+## Example: S3 Bucket
+\`\`\`hcl
+resource "aws_s3_bucket" "example" {
+  bucket = "my-terraform-bucket"
+  
+  tags = {
+    Environment = "Production"
+  }
+}
+\`\`\``,
+                        link: ''
+                    }
                 ]
             },
             'databases-testing': {
                 title: 'Databases & Testing Materials',
                 materials: [
-                    { type: '📄 Study Notes', title: 'SQL Complete Reference', description: 'SQL queries, optimization, and best practices', link: 'https://examtoday.com/sql-guide' },
-                    { type: '📄 Study Notes', title: 'Vector Databases Guide', description: 'Complete guide to vector databases and embeddings', link: 'https://examtoday.com/vector-db' },
-                    { type: '💻 Code Examples', title: 'Test Automation Scripts', description: 'Selenium, Cypress, and other testing frameworks', link: 'https://examtoday.com/testing-code' },
-                    { type: '📹 Video Lectures', title: 'Database Design Videos', description: 'Database modeling and design tutorials', link: 'https://examtoday.com/db-videos' }
+                    { 
+                        type: '📄 Study Notes', 
+                        title: 'SQL Complete Reference', 
+                        description: 'SQL queries, optimization, and best practices',
+                        content: `# SQL Complete Reference
+
+## Basic SQL Queries
+
+### SELECT Statement
+\`\`\`sql
+SELECT column1, column2 
+FROM table_name 
+WHERE condition;
+\`\`\`
+
+### JOIN Operations
+\`\`\`sql
+SELECT * 
+FROM table1 
+INNER JOIN table2 
+ON table1.id = table2.id;
+\`\`\`
+
+### Aggregate Functions
+\`\`\`sql
+SELECT COUNT(*), AVG(price), MAX(price)
+FROM products;
+\`\`\``,
+                        link: ''
+                    },
+                    { 
+                        type: '💻 Code Examples', 
+                        title: 'Test Automation Scripts', 
+                        description: 'Selenium, Cypress, and other testing frameworks',
+                        content: `# Test Automation with Selenium
+
+## Example: Selenium Test
+\`\`\`python
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+
+driver = webdriver.Chrome()
+driver.get("https://example.com")
+
+# Find element and click
+button = driver.find_element(By.ID, "submit")
+button.click()
+
+driver.quit()
+\`\`\``,
+                        link: ''
+                    }
                 ]
             },
             'cybersecurity': {
                 title: 'Cyber Security & Ethical Hacking Materials',
                 materials: [
-                    { type: '📄 Study Notes', title: 'Security Fundamentals', description: 'Cybersecurity principles and best practices', link: 'https://examtoday.com/security-fundamentals' },
-                    { type: '💻 Code Examples', title: 'Penetration Testing Labs', description: 'Hands-on ethical hacking exercises', link: 'https://examtoday.com/pen-test-labs' },
-                    { type: '📹 Video Lectures', title: 'Ethical Hacking Videos', description: 'Complete ethical hacking video course', link: 'https://examtoday.com/ethical-hacking' },
-                    { type: '📝 Practice Problems', title: 'Security Challenges', description: 'Real-world security scenarios and solutions', link: 'https://examtoday.com/security-challenges' }
+                    { 
+                        type: '📄 Study Notes', 
+                        title: 'Security Fundamentals', 
+                        description: 'Cybersecurity principles and best practices',
+                        content: `# Security Fundamentals
+
+## Key Security Principles:
+
+### 1. Confidentiality
+- Data encryption
+- Access control
+- Authentication
+
+### 2. Integrity
+- Data validation
+- Checksums
+- Digital signatures
+
+### 3. Availability
+- Redundancy
+- Backup systems
+- DDoS protection
+
+## Common Threats:
+- Malware
+- Phishing
+- SQL Injection
+- XSS (Cross-Site Scripting)
+- DDoS Attacks`,
+                        link: ''
+                    }
                 ]
             },
             'sap-enterprise': {
                 title: 'SAP & Enterprise Solutions Materials',
                 materials: [
-                    { type: '📄 Study Notes', title: 'SAP MM Guide', description: 'Complete SAP Materials Management guide', link: 'https://examtoday.com/sap-mm' },
-                    { type: '📄 Study Notes', title: 'SAP FICO Handbook', description: 'Financial accounting and controlling guide', link: 'https://examtoday.com/sap-fico' },
-                    { type: '💻 Code Examples', title: 'ServiceNow Scripts', description: 'ServiceNow automation and workflows', link: 'https://examtoday.com/servicenow' },
-                    { type: '📹 Video Lectures', title: 'Big Data Tutorials', description: 'Hadoop, Spark, and big data technologies', link: 'https://examtoday.com/bigdata-videos' }
+                    { 
+                        type: '📄 Study Notes', 
+                        title: 'SAP MM Guide', 
+                        description: 'Complete SAP Materials Management guide',
+                        content: `# SAP MM (Materials Management) Guide
+
+## Key Concepts:
+
+### Master Data
+- Material Master
+- Vendor Master
+- Purchasing Info Record
+
+### Procurement Process
+1. Purchase Requisition
+2. Purchase Order
+3. Goods Receipt
+4. Invoice Verification
+
+## Transaction Codes:
+- ME21N: Create Purchase Order
+- MIGO: Goods Receipt
+- MIRO: Invoice Verification`,
+                        link: ''
+                    }
                 ]
             },
             'academic-tutoring': {
                 title: 'Academic Tutoring Materials',
                 materials: [
-                    { type: '📄 Study Notes', title: 'KG-Grade 12 Worksheets', description: 'Worksheets and practice tests for all grades', link: 'https://examtoday.com/worksheets' },
-                    { type: '📄 Study Notes', title: 'B.Tech Lecture Notes', description: 'Complete B.Tech course materials', link: 'https://examtoday.com/btech-notes' },
-                    { type: '📄 Study Notes', title: 'M.Tech Study Materials', description: 'Advanced M.Tech course content', link: 'https://examtoday.com/mtech-materials' },
-                    { type: '📝 Practice Problems', title: 'Previous Year Papers', description: 'Solved question papers for all levels', link: 'https://examtoday.com/papers' },
-                    { type: '📹 Video Lectures', title: 'Academic Video Lectures', description: 'Recorded lectures for all subjects', link: 'https://examtoday.com/academic-videos' }
+                    { 
+                        type: '📄 Study Notes', 
+                        title: 'B.Tech Lecture Notes', 
+                        description: 'Complete B.Tech course materials',
+                        content: `# B.Tech Course Materials
+
+## Engineering Mathematics
+- Calculus and Differential Equations
+- Linear Algebra
+- Probability and Statistics
+
+## Programming Fundamentals
+- Data Structures
+- Algorithms
+- Object-Oriented Programming
+
+## Core Engineering Subjects
+- Computer Networks
+- Database Systems
+- Software Engineering`,
+                        link: ''
+                    },
+                    { 
+                        type: '📝 Practice Problems', 
+                        title: 'Previous Year Papers', 
+                        description: 'Solved question papers for all levels',
+                        content: `# Previous Year Question Papers
+
+## Sample Questions:
+
+### Question 1: Data Structures
+Explain the difference between stack and queue with examples.
+
+**Answer:**
+- Stack: LIFO (Last In First Out)
+- Queue: FIFO (First In First Out)
+
+### Question 2: Algorithms
+What is the time complexity of binary search?
+
+**Answer:** O(log n)`,
+                        link: ''
+                    }
                 ]
             }
         };
@@ -3314,21 +3803,28 @@ Submitted on: ${new Date().toLocaleString()}
             let html = '';
             if (materialsData.materials && materialsData.materials.length > 0) {
                 materialsData.materials.forEach((material, index) => {
+                    const hasContent = material.content && material.content.trim().length > 0;
+                    const materialId = `material-${courseId}-${index}`;
+                    
                     html += `
                         <div class="material-item">
                             <h4>${material.type} ${material.title}</h4>
                             <p>${material.description}</p>
-                            ${material.link ? `<a href="${material.link}" target="_blank" rel="noopener noreferrer">🔗 Access Material →</a>` : ''}
+                            ${hasContent ? `
+                                <button type="button" class="view-materials-btn" onclick="toggleMaterialContent('${materialId}')" style="margin-top: 10px; padding: 8px 15px; font-size: 0.9em;">
+                                    📖 View Content
+                                </button>
+                                <div id="${materialId}" class="material-content" style="display: none; margin-top: 15px; padding: 15px; background: #f8f9fa; border-radius: 5px; border-left: 3px solid #667eea;">
+                                    <pre style="white-space: pre-wrap; word-wrap: break-word; font-family: 'Segoe UI', sans-serif; line-height: 1.6; margin: 0;">${escapeHtml(material.content)}</pre>
+                                </div>
+                            ` : ''}
+                            ${material.link && material.link.trim() ? `<a href="${material.link}" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-top: 10px;">🔗 External Link →</a>` : ''}
                         </div>
                     `;
                 });
             } else {
                 html = '<p>No materials available yet. Check back soon!</p>';
             }
-            
-            html += `<div style="margin-top: 20px; text-align: center;">
-                <a href="https://examtoday.com" target="_blank" rel="noopener noreferrer" class="view-materials-btn">🌐 Visit examtoday.com for More</a>
-            </div>`;
             
             content.innerHTML = html;
             
@@ -3396,6 +3892,25 @@ Submitted on: ${new Date().toLocaleString()}
                 closeMaterialsModal();
                 setTimeout(() => openMaterialsModal(courseId), 300);
             }
+        }
+
+        function toggleMaterialContent(materialId) {
+            const contentDiv = document.getElementById(materialId);
+            const button = contentDiv.previousElementSibling;
+            
+            if (contentDiv.style.display === 'none' || !contentDiv.style.display) {
+                contentDiv.style.display = 'block';
+                button.textContent = '📖 Hide Content';
+            } else {
+                contentDiv.style.display = 'none';
+                button.textContent = '📖 View Content';
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
         }
 
         // Close modal when clicking outside
